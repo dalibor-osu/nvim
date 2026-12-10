@@ -2,6 +2,9 @@ local lsp_dir = vim.fn.stdpath("config") .. "/lsp"
 
 local function get_lsp_file_names()
   local names = {}
+  if vim.fn.isdirectory(lsp_dir) == 0 then
+    return names
+  end
   for _, f in ipairs(vim.fn.readdir(lsp_dir)) do
     local base = f:match("^(.*)%.lua$")
     if base then

@@ -25,14 +25,6 @@ vim.cmd([[
     vnoremap <A-j> :m '>+1<CR>gv=gv
     nnoremap <leader>lf :lua vim.lsp.buf.format()<CR>
     vnoremap <leader>lc :lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>
-
-    let g:coq_settings = { "keymap.recommended": v:false }
-    ino <silent><expr> <Esc>   pumvisible() ? "\<C-e><Esc>" : "\<Esc>"
-    ino <silent><expr> <C-c>   pumvisible() ? "\<C-e><C-c>" : "\<C-c>"
-    ino <silent><expr> <BS>    pumvisible() ? "\<C-e><BS>"  : "\<BS>"
-    ino <silent><expr> <Tab>    pumvisible() ? (complete_info().selected == -1 ? "\<C-e><Tab>" : "\<C-y>") : "\<Tab>"
-    ino <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<BS>"
-    ino <silent><expr> <CR> pumvisible() ? "\<CR><CR>" : "\<CR>"
 ]])
 
 -- Accept lsp quickfix
