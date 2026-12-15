@@ -36,3 +36,7 @@ vim.diagnostic.config({
         },
     },
 })
+
+vim.lsp.commands["editor.action.triggerParameterHints"] = function()
+  vim.lsp.buf.signature_help()
+end

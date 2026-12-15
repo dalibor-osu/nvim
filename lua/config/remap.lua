@@ -1,5 +1,6 @@
 vim.g.mapleader = " "
 vim.keymap.set('n', '<leader>d', vim.lsp.buf.hover)
+vim.keymap.set('n', '<leader>j', vim.lsp.buf.definition)
 
 vim.cmd([[
     nnoremap <C-Space>, :-tabmove<CR>
