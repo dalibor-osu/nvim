@@ -40,3 +40,13 @@ vim.diagnostic.config({
 vim.lsp.commands["editor.action.triggerParameterHints"] = function()
   vim.lsp.buf.signature_help()
 end
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        local buf = args.buf
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = buf, desc = "Go to definition" })
+        vim.keymap.set("n", "<leader>li", function()
+            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = buf }), { bufnr = buf })
+        end, { buffer = buf, desc = "Toggle inlay hints" })
+    end,
+})

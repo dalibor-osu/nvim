@@ -8,7 +8,7 @@ return {
     end,
     opts = {
         view = {
-            width = 35,
+            width = 30,
         },
         renderer = {
             group_empty = true,

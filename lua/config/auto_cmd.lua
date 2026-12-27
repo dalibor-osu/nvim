@@ -32,3 +32,15 @@ vim.api.nvim_create_autocmd("QuitPre", {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = function()
+    local is_empty = vim.api.nvim_buf_get_name(0) == ""
+      and vim.api.nvim_buf_line_count(0) == 1
+      and vim.api.nvim_get_current_line() == ""
+
+    if vim.fn.argc() == 0 and is_empty then
+      require("nvim-tree.api").tree.open()
+    end
+  end,
+})
