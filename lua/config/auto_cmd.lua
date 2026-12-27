@@ -12,3 +12,23 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
     end
   end,
 })
+
+vim.opt.tabclose = "left"
+
+vim.api.nvim_create_autocmd("QuitPre", {
+  callback = function()
+    local current = vim.api.nvim_get_current_win()
+    local tree
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+      if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "NvimTree" then
+        tree = win
+      elseif win ~= current and vim.api.nvim_win_get_config(win).relative == "" then
+        return
+      end
+    end
+
+    if tree and tree ~= current then
+      vim.api.nvim_win_close(tree, true)
+    end
+  end,
+})
