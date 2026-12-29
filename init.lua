@@ -5,6 +5,7 @@ end
 
 require("config.auto_cmd")
 require("config.lazy")
+require("config.csharp").setup()
 require("config.set")
 require("config.remap")
 require("config.lsp")
